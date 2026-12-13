@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>张东鑫 · 大数据开发工程师 / 数仓开发</title>
+<meta name="description" content="6 年数据工程经验，覆盖金融、医疗、电商、政务四类场景：数仓分层建模、ETL 与调度迁移、指标取数链路与数据质量治理。">
+<meta name="author" content="张东鑫">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="canonical" href="https://zdx-jjs.github.io/">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="profile">
+<meta property="og:title" content="张东鑫 · 大数据开发工程师 / 数仓开发">
+<meta property="og:description" content="6 年数据工程经验：数仓分层建模、ETL 与调度迁移、指标取数链路与数据质量治理。">
+<meta property="og:url" content="https://zdx-jjs.github.io/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="张东鑫 · 大数据开发工程师 / 数仓开发">
+<meta name="twitter:description" content="6 年数据工程经验：数仓分层建模、ETL 与调度迁移、指标取数链路与数据质量治理。">
+
+<script>
+  /* 提前标记 JS 可用并恢复主题，避免首屏闪烁与无 JS 时内容不可见 */
+  (function () {
+    var d = document.documentElement;
+    d.className += " js";
+    try {
+      var t = localStorage.getItem("theme");
+      if (!t) { t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; }
+      d.setAttribute("data-theme", t);
+    } catch (e) { /* 隐私模式 */ }
+  })();
+</script>
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#top">张东鑫<span class="accent">.data</span></a>
+    <button id="nav-toggle" class="nav-toggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="nav-menu">☰</button>
+    <div class="nav-links" id="nav-menu">
+      <a href="#about">关于</a>
+      <a href="#skills">技能</a>
+      <a href="#experience">经历</a>
+      <a href="#education">教育</a>
+      <button id="theme-toggle" class="theme-toggle" aria-label="切换深色 / 浅色主题">◐</button>
+    </div>
+  </div>
+</nav>
+
+<header id="top" class="hero">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="container hero-inner reveal">
+    <p class="hero-hello">// Hello, 数据世界</p>
+    <h1>张东鑫</h1>
+    <p class="hero-title">大数据开发工程师 / 数仓开发</p>
+    <p class="hero-tagline">6 年数据工程经验，专注企业级数据仓库架构与数据驱动业务增长；最近深耕指标取数链路与数据质量治理。</p>
+
+    <div class="hero-metrics">
+      <div class="metric">
+        <span class="metric-value"><span class="count" data-target="6">0</span></span>
+        <span class="metric-label">年数据工程经验</span>
+      </div>
+      <div class="metric">
+        <span class="metric-value"><span class="count" data-target="4">0</span></span>
+        <span class="metric-label">服务过的公司</span>
+      </div>
+      <div class="metric">
+        <span class="metric-value"><span class="count" data-target="2">0</span> 亿</span>
+        <span class="metric-label">客户数据规模</span>
+      </div>
+      <div class="metric">
+        <span class="metric-value"><span class="count" data-target="1000">0</span>+</span>
+        <span class="metric-label">张报表数据支撑</span>
+      </div>
+    </div>
+
+    <div class="hero-contact">
+      <a class="contact-chip" href="mailto:472415008@qq.com">✉️ 472415008@qq.com</a>
+      <span class="contact-chip">📍 上海 · 意向：上海 / 深圳</span>
+      <span class="contact-chip">📇 手机号等详见简历</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="about" class="section">
+  <div class="container">
+    <h2 class="section-title reveal"><span class="accent">01.</span> 关于我</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>6 年大数据开发经验，主导过 0-1 平台级数仓架构设计与落地，打通数据湖到前端展示的全链路数据流转。</p>
+        <p>覆盖金融、医疗、电商、政务四类场景的数据仓库与指标体系建设，兼具技术深度与业务思维，习惯从指标定义反推数据模型设计。</p>
+        <p>近期专注指标治理：把「指标能不能用、为什么不能用」拆成可执行的取数流水线与质量巡检规则，用文档和脚本把口径固定下来，减少人工核对成本。</p>
+        <p>学习能力强，抗压能力强；投产后大数据端独撑运维与生产问题排查的经历，锻炼了极强的独立作战能力。</p>
+        <p class="about-hobbies">工作之外：旅游 · 游戏 · 积木 · 拼图</p>
+      </div>
+      <div class="about-card reveal">
+        <h3>高光时刻</h3>
+        <ul class="highlight-list">
+          <li>🏅 2025 年度项目核心贡献奖（宇信科技）</li>
+          <li>🏗️ 主导 0-1 对公营销平台数仓架构，服务 2 亿级客户数据</li>
+          <li>🏭 金融 / 医疗 / 电商 / 政务 四类行业数仓经验</li>
+          <li>🔍 指标治理：3,000 余条指标台账、14 条质量预警规则设计</li>
+          <li>🚀 投产后独立支撑大数据端运维</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="section section-alt">
+  <div class="container">
+    <h2 class="section-title reveal"><span class="accent">02.</span> 技能矩阵</h2>
+    <div class="skills-grid">
+
+      <div class="skill-card reveal">
+        <h3>SQL 与数据库</h3>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">复杂 SQL 编写与性能优化</span></div>
+          <div class="skill-bar"><span class="skill-fill" data-level="95"></span></div>
+          <p class="skill-detail">执行计划分析、索引优化、分区策略</p>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">MySQL / Oracle / PostgreSQL</span></div>
+          <div class="skill-bar"><span class="skill-fill" data-level="88"></span></div>
+          <p class="skill-detail">高并发调优：参数调优、锁机制优化</p>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">OpenSearch 集群部署</span></div>
+          <div class="skill-bar"><span class="skill-fill" data-level="75"></span></div>
+          <p class="skill-detail">3 节点集群部署与使用方案输出</p>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <h3>数据仓库</h3>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">数仓分层设计</span></div>
+          <div class="skill-bar"><span class="skill-fill" data-level="93"></span></div>
+          <p class="skill-detail">ODS → DWD → DWS → ADS 全链路</p>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">维度建模</span></div>
+          <div class="skill-bar"><span class="skill-fill" data-level="90"></span></div>
+          <p class="skill-detail">星型 / 雪花模型、拉链表、缓慢变化维度</p>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">指标体系设计</span></div>
+          <div class="skill-bar"><span class="skill-fill" data-level="86"></span></div>
+          <p class="skill-detail">原子指标 / 派生指标、口径对齐、维度完整性</p>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <h3>大数据组件</h3>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">Hadoop 生态</span></div>
+          <div class="skill-bar"><span class="skill-fill" data-level="87"></span></div>
+          <p class="skill-detail">HDFS / YARN 资源管理</p>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">Hive / Spark / MapReduce</span></div>
+          <div class="skill-bar"><span class="skill-fill" data-level="85"></span></div>
+          <p class="skill-detail">性能调优、ETL 开发</p>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">数据同步与调度</span></div>
+          <div class="skill-bar"><span class="skill-fill" data-level="90"></span></div>
+          <p class="skill-detail">Sqoop / DataX / Flume + Azkaban / DolphinScheduler</p>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <h3>数据治理与质量</h3>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">指标口径治理</span></div>
+          <div class="skill-bar"><span class="skill-fill" data-level="90"></span></div>
+          <p class="skill-detail">期别归一、地区归类、三道闸门取数流水线</p>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">质量巡检规则化</span></div>
+          <div class="skill-bar"><span class="skill-fill" data-level="88"></span></div>
+          <p class="skill-detail">更新延迟 / 数据间断 / 同环比波动 / 极值等 14 条规则</p>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">问题闭环与统计</span></div>
+          <div class="skill-bar"><span class="skill-fill" data-level="85"></span></div>
+          <p class="skill-detail">豁免理由沉淀、质量日报底账、分中心口径拆分</p>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <h3>工程与工具</h3>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">Shell / Python 脚本</span></div>
+          <div class="skill-bar"><span class="skill-fill" data-level="85"></span></div>
+          <p class="skill-detail">日志分析、定时任务、ETL 封装、接口验数</p>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">建模与运维工具</span></div>
+          <div class="skill-bar"><span class="skill-fill" data-level="82"></span></div>
+          <p class="skill-detail">DataGrip / DBeaver / PDManer / Xshell / Visio</p>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">Linux 与作业调度</span></div>
+          <div class="skill-bar"><span class="skill-fill" data-level="85"></span></div>
+          <p class="skill-detail">服务器运维、堡垒机作业、定时任务编排</p>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <h3>协作与输出</h3>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">技术文档沉淀</span></div>
+          <div class="skill-bar"><span class="skill-fill" data-level="88"></span></div>
+          <p class="skill-detail">取数链路说明、口径规则、故障定位手册</p>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">需求对接与排期</span></div>
+          <div class="skill-bar"><span class="skill-fill" data-level="85"></span></div>
+          <p class="skill-detail">与产品 / 业务方对齐口径，拆分开发任务与依赖</p>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">团队协作</span></div>
+          <div class="skill-bar"><span class="skill-fill" data-level="86"></span></div>
+          <p class="skill-detail">带小组交付、脚本走查、投产实施组织</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="section">
+  <div class="container">
+    <h2 class="section-title reveal"><span class="accent">03.</span> 工作经历与项目</h2>
+    <div class="timeline">
+
+      <div class="timeline-item reveal">
+        <div class="timeline-head">
+          <div class="timeline-dot"></div>
+          <h3 class="company">上海钛松股份有限公司</h3>
+          <span class="period">2026.09 - 2026.12</span>
+        </div>
+        <p class="role">大数据开发工程师（指标治理方向） · 外派上海大数据股份有限公司</p>
+
+        <div class="project-card">
+          <div class="project-title-row">
+            <h4>市政府领导驾驶舱 · 指标取数与治理全链路</h4>
+            <span class="project-type">政务数据 · 指标治理</span>
+          </div>
+          <p class="project-intro">面向市领导决策的智慧运营驾驶舱，指标卡片与趋势、对比、结构多维展示直接上屏。统一双杨、南洋及其它 110 个接口三类数据源的取数口径，解决同一指标多处取值不一致的问题。</p>
+          <p class="project-scale">📊 3,000 余条指标台账 · 1,300 余个指标名 · 780 余张指标卡片</p>
+          <details class="duties" open>
+            <summary>负责内容（5 项）</summary>
+            <ul>
+              <li>设计「清洗—取数—体检」三层链路，落地指标卡片、趋势点、行政区划、数据对比、结构维度 5 张结果表</li>
+              <li>制定「三道闸门 + 七步流水线」取数规则：先卡地区完整性、名称唯一性、粒度冲突，再定基准时间框架、圈候选、限频率与来源、判歧义、取最新一期、同期重复按更新时间取最新</li>
+              <li>完成清洗标准化：期别归一（双杨 35 种写法 → 8 位日期，通用 22 种写法）、地区归类（全市 / 16 区 / 其它沪内 / 网格 / 外省市）、日历与粒度校验</li>
+              <li>梳理 110 个外部接口，确立「一接口一适配」五要素映射标准（指标身份、时间框架、期别、地区、值），不满足不接入</li>
+              <li>输出《数据治理全链路》可视化文档 + PDF，沉淀链路概览、取值逻辑、常见故障定位、参数配置与已知边界</li>
+            </ul>
+          </details>
+          <div class="tag-row">
+            <span class="tag">指标治理</span>
+            <span class="tag">取数流水线</span>
+            <span class="tag">口径对齐</span>
+            <span class="tag">政务数据</span>
+            <span class="tag">文档沉淀</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-title-row">
+            <h4>指标质量体检 · 14 条预警规则 SQL 体系</h4>
+            <span class="project-type">双杨 / 南洋双链路</span>
+          </div>
+          <p class="project-intro">把「指标是否可信」做成可自动巡检的规则引擎，每日输出异常标记与预警明细，替代人工逐条核对。</p>
+          <p class="project-scale">📊 14 条规则定义 · 8 张质检底座 · 2,200 余条问题命中</p>
+          <details class="duties">
+            <summary>负责内容（4 项）</summary>
+            <ul>
+              <li>显式建表定义 ODS 标准化底表与 5 张 DWD 结果表，列级 COMMENT + 索引，统一 utf8mb4 排序规则以处理跨库 collation 差异</li>
+              <li>用 SQL 实现更新延迟、数据间断、历史缺失、五要素缺失、空间维度缺失、结构维度缺失、同比波动、环比波动、极值波动、连续三周期下降、低于兄弟省市、低于全国平均、数值转负等规则，支持频率分档宽限、20% 阈值、独立开关与明细截断</li>
+              <li>双杨约 1,800 个指标 / 3,300 余条目录记录人工核查，标记约 280 个问题指标；780 余张卡片累计命中 2,200 余条问题（缺少行政区划 730 余、缺少维度数据 650 余、手工报表 400 余等）</li>
+              <li>沉淀约 4,500 条豁免记录 / 1,600 余个指标 / 440 余条去重理由模板，把问题拆成五类可执行解决链路</li>
+            </ul>
+          </details>
+          <div class="tag-row">
+            <span class="tag">规则引擎</span>
+            <span class="tag">数据质量</span>
+            <span class="tag">Hive SQL</span>
+            <span class="tag">豁免闭环</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-title-row">
+            <h4>指标问题统计底账与治理日报</h4>
+            <span class="project-type">统计底账 · 日报</span>
+          </div>
+          <p class="project-intro">把分散的质量问题按区块、分中心、问题类型汇总成每日可读的经营视图，直接支撑治理例会与工单派发。</p>
+          <p class="project-scale">📊 3 张统计底账表 · 10 个统计区块 · 7 类问题 · 8,300 余条统计</p>
+          <details class="duties">
+            <summary>负责内容（3 项）</summary>
+            <ul>
+              <li>开发指标卡片统计底表、质量提醒统计详情（工单维度）、指标质量问题统计日报三张底账表</li>
+              <li>按 5 个分中心 + 应用开发部 + 未转隶与社会数据 + 人工智能部出日报，覆盖今日新增、存量未解决、累计已解决 / 已豁免等 10 个统计区块</li>
+              <li>编写 Python 单指标 / 多指标查询脚本，用于接口返回验数与线上问题定位</li>
+            </ul>
+          </details>
+          <div class="tag-row">
+            <span class="tag">统计底账</span>
+            <span class="tag">日报体系</span>
+            <span class="tag">Python</span>
+            <span class="tag">问题闭环</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-head">
+          <div class="timeline-dot"></div>
+          <h3 class="company">北京宇信科技集团股份有限公司</h3>
+          <span class="period">2025.06 - 2026.08</span>
+        </div>
+        <p class="role">大数据端负责人（组长） · 2025 年度项目核心贡献奖</p>
+
+        <div class="project-card">
+          <div class="project-title-row">
+            <h4>光大银行对公营销平台 CEP</h4>
+            <span class="project-type">0-1 新建平台 · 30 人项目</span>
+          </div>
+          <p class="project-intro">数据驱动精准营销，提升对公客户转化率。将行内存量、受托支付、绿色金融、房地产等可触达客户按规则推荐给业务方，支撑线索池筛选与营销。</p>
+          <p class="project-scale">📊 数据规模：行内客户 300 万，行外客户 2 亿</p>
+          <details class="duties">
+            <summary>负责内容（7 项）</summary>
+            <ul>
+              <li>主导大数据端从 0 到 1 整体架构设计与落地，打通数据湖到前端展示的全链路数据流转</li>
+              <li>维护项目组表模型文档、责任人与开发进度、任务依赖与数据流转 Visio 图</li>
+              <li>部署 OpenSearch 3 节点集群，输出后端使用方案</li>
+              <li>开发云上 CPASS 端 ETL 脚本：导入 OpenSearch、导入 EVERDB（分布式多节点 MySQL）</li>
+              <li>直接开发 25 个脚本并为全量脚本提供业务与技术思路，走查数据端约 80 个脚本</li>
+              <li>编写投产实施控制表，进生产间直接投产；投产后独立承担大数据端运维与生产问题处理</li>
+              <li>设计房地产项目融入本系统方案，查询生产数据解答业务问题</li>
+            </ul>
+          </details>
+          <div class="tag-row">
+            <span class="tag">数仓架构</span>
+            <span class="tag">OpenSearch</span>
+            <span class="tag">ETL</span>
+            <span class="tag">0-1 建设</span>
+            <span class="tag">投产实施</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-title-row">
+            <h4>光大银行运营管理数据分析系统 ECR</h4>
+            <span class="project-type">信创改造 · 三期项目</span>
+          </div>
+          <p class="project-intro">为光大银行运营提供 1000+ 张报表：员工考核、分支行负债利润、同业流水、金融产品等。</p>
+          <p class="project-scale">📊 数据规模：1000+ 张报表</p>
+          <details class="duties">
+            <summary>负责内容（4 项）</summary>
+            <ul>
+              <li>配合国家信创改造，主导 Hadoop 厂商变更、堡垒机服务器变更、调度工具变更</li>
+              <li>一期 60 张报表相关 ETL 脚本改造</li>
+              <li>对比改造前后数据，为核心系统改造定位问题</li>
+              <li>Oozie 调度迁移至 DolphinScheduler 海豚调度</li>
+            </ul>
+          </details>
+          <div class="tag-row">
+            <span class="tag">信创改造</span>
+            <span class="tag">调度迁移</span>
+            <span class="tag">数据核对</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-head">
+          <div class="timeline-dot"></div>
+          <h3 class="company">广州亿信华辰软件有限责任公司</h3>
+          <span class="period">2022.09 - 2025.03</span>
+        </div>
+        <p class="role">大数据开发工程师</p>
+
+        <div class="project-card">
+          <div class="project-title-row">
+            <h4>DHC 财务及商业智能分析项目</h4>
+            <span class="project-type">BI 分析</span>
+          </div>
+          <p class="project-intro">日本三大化妆品品牌之一，业务全面转向线上后产生海量销售与行为数据，为高层提供财务与业务报表的快速响应。</p>
+          <p class="project-scale">📊 数据规模：上百家门店转线上 · 海量行为数据</p>
+          <details class="duties">
+            <summary>负责内容（6 项）</summary>
+            <ul>
+              <li>设计订单、库存、商品、活动、用户行为等核心表模型，含商品缓慢变化维度表</li>
+              <li>与产品经理持续对接需求，根据原始需求在业务库中做数据调研与验证</li>
+              <li>构建商品效率指标体系：贡献率、动销率、滞销率、周转率</li>
+              <li>构建商品盈利与生命周期指标：促销贡献度、关联销售提升度、成长指数</li>
+              <li>成分分析与季节性指标：热门成分覆盖率、安全成分率</li>
+              <li>负责数据抽取、转换、加载与日常维护</li>
+            </ul>
+          </details>
+          <div class="tag-row">
+            <span class="tag">维度建模</span>
+            <span class="tag">指标体系</span>
+            <span class="tag">ETL</span>
+            <span class="tag">BI</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-title-row">
+            <h4>广东省中医院数据仓库与商业智能平台</h4>
+            <span class="project-type">医疗数仓</span>
+          </div>
+          <p class="project-intro">整合 HIS / EMR / LIS / CP / PACS 五大系统数据，支撑医院精细化运营、临床诊疗分析与 DRG/DIP 医保控费监控。</p>
+          <p class="project-scale">📊 数据规模：日增 10GB+ · 500 万+ 就诊记录</p>
+          <details class="duties">
+            <summary>负责内容（4 项）</summary>
+            <ul>
+              <li>梳理数据需求，参与设计 ODS → DWD → DWS → ADS 分层模型与事实维度关联规则</li>
+              <li>Sqoop / DataX 完成多系统数据同步至 ODS，开发 DWD 层患者就诊事实表、医嘱执行表</li>
+              <li>开发关键指标：科室接诊量、药品周转率、DRG 分组达标率</li>
+              <li>解决 HIS 数据缺失问题（医保编码补全），实现敏感数据脱敏</li>
+            </ul>
+          </details>
+          <div class="tag-row">
+            <span class="tag">Hadoop</span>
+            <span class="tag">Hive</span>
+            <span class="tag">Sqoop</span>
+            <span class="tag">DataX</span>
+            <span class="tag">Flume</span>
+            <span class="tag">DRG/DIP</span>
+            <span class="tag">数据脱敏</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-head">
+          <div class="timeline-dot"></div>
+          <h3 class="company">北京中灏数据科技有限公司</h3>
+          <span class="period">2020.05 - 2022.06</span>
+        </div>
+        <p class="role">大数据开发工程师</p>
+
+        <div class="project-card">
+          <div class="project-title-row">
+            <h4>好物网电商数据仓库</h4>
+            <span class="project-type">数仓开发与运维</span>
+          </div>
+          <p class="project-intro">面向业务部门的电商数仓开发与日常运维。</p>
+          <p class="project-scale">📊 数据规模：电商业务全链路</p>
+          <details class="duties">
+            <summary>负责内容（3 项）</summary>
+            <ul>
+              <li>调研业务部门数据与报表需求</li>
+              <li>数据清洗、校验与规范化，保障数据质量与准确性</li>
+              <li>日常报表提交与数仓运维：SQL 优化、问题处理</li>
+            </ul>
+          </details>
+          <div class="tag-row">
+            <span class="tag">数据质量</span>
+            <span class="tag">SQL 优化</span>
+            <span class="tag">运维</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-title-row">
+            <h4>本来生活网用户行为分析</h4>
+            <span class="project-type">用户画像</span>
+          </div>
+          <p class="project-intro">电商用户行为数据的采集、建模与指标计算。</p>
+          <p class="project-scale">📊 数据规模：用户行为全链路</p>
+          <details class="duties">
+            <summary>负责内容（4 项）</summary>
+            <ul>
+              <li>数据采集与清洗，参与维度建模与 DWD 层数据表开发</li>
+              <li>DolphinScheduler 实现任务自动化调度</li>
+              <li>参与设计交易域事实表模型与用户维度拉链表</li>
+              <li>计算 GMV、库存周转率、CAC 获客成本、RFM 模型等指标</li>
+            </ul>
+          </details>
+          <div class="tag-row">
+            <span class="tag">拉链表</span>
+            <span class="tag">RFM 模型</span>
+            <span class="tag">DolphinScheduler</span>
+            <span class="tag">GMV</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="education" class="section section-alt">
+  <div class="container">
+    <h2 class="section-title reveal"><span class="accent">04.</span> 教育经历</h2>
+    <div class="edu-card reveal">
+      <div>
+        <h3>华南农业大学</h3>
+        <p class="edu-major">本科 · 广州</p>
+        <p class="edu-note">高中：湖北省数学竞赛一等奖、物理竞赛一等奖</p>
+      </div>
+      <span class="period">2015.09 - 2019.07</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2026 张东鑫 · 数据工程 / 指标治理</p>
+    <p class="footer-source">本站由 GitHub Pages 托管 · 最近更新 2026.12</p>
+  </div>
+</footer>
+
+<script src="static/main.js"></script>
+</body>
+</html>
