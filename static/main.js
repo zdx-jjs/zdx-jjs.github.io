@@ -1,4 +1,4 @@
-/* 交互脚本：主题切换 / 移动端菜单 / 滚动显现 / 数字动画 / 技能条动画 / 导航高亮 */
+/* 交互脚本：主题切换 / 移动端菜单 / 三页面切换 / 重点项目下拉选择 / 技能条动画 / 打印展开 */
 
 (function () {
   "use strict";
@@ -19,8 +19,9 @@
   /* ---------- 移动端菜单 ---------- */
   var navToggle = document.getElementById("nav-toggle");
   var navMenu = document.getElementById("nav-menu");
+  var closeMenu = function () {};
   if (navToggle && navMenu) {
-    var closeMenu = function () {
+    closeMenu = function () {
       navMenu.classList.remove("open");
       navToggle.setAttribute("aria-expanded", "false");
     };
@@ -36,96 +37,162 @@
     });
   }
 
-  /* ---------- 滚动显现 ---------- */
-  var revealEls = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window) || reduceMotion) {
-    revealEls.forEach(function (el) { el.classList.add("visible"); });
-  } else {
-    var revealObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    revealEls.forEach(function (el) { revealObserver.observe(el); });
-
-    /* 兜底：无论观察器是否触发，页面加载后全部内容都必须可见 */
-    window.setTimeout(function () {
-      revealEls.forEach(function (el) { el.classList.add("visible"); });
-    }, 1500);
-  }
-
-  /* ---------- 关键数字滚动动画 ---------- */
-  function animateCount(el, target) {
-    if (reduceMotion) { el.textContent = target; return; }
-    var duration = 1400;
-    var start = null;
-    function step(ts) {
-      if (!start) start = ts;
-      var progress = Math.min((ts - start) / duration, 1);
-      var eased = 1 - Math.pow(1 - progress, 3); /* easeOutCubic */
-      el.textContent = Math.round(target * eased);
-      if (progress < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
-  var countEls = document.querySelectorAll(".count");
-  if ("IntersectionObserver" in window) {
-    var countObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          animateCount(entry.target, parseInt(entry.target.dataset.target, 10) || 0);
-          countObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.6 });
-    countEls.forEach(function (el) { countObserver.observe(el); });
-  } else {
-    countEls.forEach(function (el) { el.textContent = el.dataset.target; });
-  }
-
-  /* ---------- 技能条填充 ---------- */
-  var skillEls = document.querySelectorAll(".skill-fill");
-  if (!("IntersectionObserver" in window) || reduceMotion) {
-    skillEls.forEach(function (el) { el.style.width = (el.dataset.level || 0) + "%"; });
-  } else {
-    var skillObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.style.width = (parseInt(entry.target.dataset.level, 10) || 0) + "%";
-          skillObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.4 });
-    skillEls.forEach(function (el) { skillObserver.observe(el); });
-  }
-
   /* ---------- 打印 / 导出 PDF 前展开所有折叠的职责列表 ---------- */
   var allDetails = document.querySelectorAll("details");
   window.addEventListener("beforeprint", function () {
     allDetails.forEach(function (d) { d.open = true; });
   });
 
-  /* ---------- 导航当前区块高亮 ---------- */
-  var sections = document.querySelectorAll("section[id], header[id]");
-  var navLinks = navMenu ? navMenu.querySelectorAll('a[href^="#"]') : [];
-  if ("IntersectionObserver" in window && navLinks.length) {
-    var navObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var id = "#" + entry.target.id;
-        navLinks.forEach(function (a) {
-          if (a.getAttribute("href") === id) {
-            a.setAttribute("aria-current", "true");
-          } else {
-            a.removeAttribute("aria-current");
-          }
-        });
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    sections.forEach(function (s) { if (s.id) navObserver.observe(s); });
+  /* ---------- 三个页面切换（个人介绍 / 项目经历 / 重点项目详情） ---------- */
+  var pages = Array.prototype.slice.call(document.querySelectorAll(".page"));
+  var mainLinks = Array.prototype.slice.call(document.querySelectorAll(
+    '.nav-links a[href="#about"], .nav-links a[href="#experience"], .nav-links a[href="#highlights"]'
+  ));
+  var PAGE_TITLES = {
+    about: "张东鑫 · 大数据开发工程师 / 数仓开发工程师",
+    experience: "项目经历 · 张东鑫",
+    highlights: "重点项目详情 · 张东鑫"
+  };
+  var DEFAULT_PAGE = "about";
+  var pageIds = pages.map(function (p) { return p.id; });
+  var currentPage = "";
+
+  /* 重点项目：通过顶部导航「重点项目详情」下拉切换 */
+  var PROJECT_IDS = { leader: "hl-panel-1", cep: "hl-panel-2" };
+  var PROJECT_TITLES = {
+    leader: "重点项目详情 · 市政府领导驾驶舱 · 张东鑫",
+    cep: "重点项目详情 · 对公营销平台 CEP · 张东鑫"
+  };
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".hl-panel"));
+  var projectLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-dropdown a[data-project]"));
+  var currentProject = "leader";
+
+  function scrollToTop() {
+    try {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    } catch (e) {
+      window.scrollTo(0, 0);
+    }
   }
+
+  function animateSkills(page) {
+    if (!page) return;
+    var fills = page.querySelectorAll(".skill-fill");
+    fills.forEach(function (el) {
+      var level = (parseInt(el.dataset.level, 10) || 0) + "%";
+      if (reduceMotion) {
+        el.style.width = level;
+        return;
+      }
+      el.style.width = "0%";
+      window.requestAnimationFrame(function () {
+        window.setTimeout(function () { el.style.width = level; }, 30);
+      });
+    });
+  }
+
+  function showProject(key) {
+    if (!PROJECT_IDS[key]) { key = "leader"; }
+    currentProject = key;
+    panels.forEach(function (p) {
+      p.hidden = p.id !== PROJECT_IDS[key];
+    });
+    projectLinks.forEach(function (a) {
+      if (a.getAttribute("data-project") === key) {
+        a.setAttribute("aria-current", "true");
+      } else {
+        a.removeAttribute("aria-current");
+      }
+    });
+    var panel = document.getElementById(PROJECT_IDS[key]);
+    if (panel && !reduceMotion) {
+      panel.style.animation = "none";
+      void panel.offsetWidth;
+      panel.style.animation = "";
+    }
+    if (currentPage === "highlights") {
+      document.title = PROJECT_TITLES[key] || PAGE_TITLES.highlights;
+    }
+  }
+
+  function showPage(id, opts) {
+    opts = opts || {};
+    if (pageIds.indexOf(id) === -1) { id = DEFAULT_PAGE; }
+    var same = id === currentPage;
+    currentPage = id;
+
+    pages.forEach(function (p) {
+      p.classList.toggle("is-current", p.id === id);
+    });
+    mainLinks.forEach(function (a) {
+      if (a.getAttribute("href") === "#" + id) {
+        a.setAttribute("aria-current", "true");
+      } else {
+        a.removeAttribute("aria-current");
+      }
+    });
+    document.title = PAGE_TITLES[id] || PAGE_TITLES[DEFAULT_PAGE];
+
+    if (id === "highlights") {
+      showProject(opts.project || currentProject || "leader");
+    }
+
+    var page = document.getElementById(id);
+    if (!same) {
+      /* 重放页面进场动画（减弱动效时不做动画） */
+      if (page && !reduceMotion) {
+        page.style.animation = "none";
+        void page.offsetWidth;
+        page.style.animation = "";
+      }
+      animateSkills(page);
+    }
+    if (opts.scrollTop !== false) { scrollToTop(); }
+  }
+
+  function parseHash(hash) {
+    var raw = (hash || "").replace(/^#\/?/, "");
+    var parts = raw.split("/");
+    return { page: parts[0] || DEFAULT_PAGE, project: parts[1] || "" };
+  }
+
+  function navigate(page, project, push) {
+    if (pageIds.indexOf(page) === -1) { page = DEFAULT_PAGE; }
+    var hash = "#" + page + (page === "highlights" && project ? "/" + project : "");
+    if (push && location.hash !== hash) {
+      try { history.pushState(null, "", hash); }
+      catch (e) { location.hash = hash; }
+    }
+    showPage(page, { project: project, scrollTop: true });
+  }
+
+  mainLinks.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var id = (a.getAttribute("href") || "").slice(1);
+      if (pageIds.indexOf(id) === -1) { return; }
+      e.preventDefault();
+      navigate(id, id === "highlights" ? currentProject : "", true);
+      closeMenu();
+    });
+  });
+
+  projectLinks.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      navigate("highlights", a.getAttribute("data-project"), true);
+      closeMenu();
+    });
+  });
+
+  window.addEventListener("hashchange", function () {
+    var r = parseHash(location.hash);
+    showPage(r.page, { project: r.project, scrollTop: true });
+  });
+  window.addEventListener("popstate", function () {
+    var r = parseHash(location.hash);
+    showPage(r.page, { project: r.project, scrollTop: true });
+  });
+
+  var initial = parseHash(location.hash);
+  showPage(initial.page, { project: initial.project, scrollTop: false });
 })();
