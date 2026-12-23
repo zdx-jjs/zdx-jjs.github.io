@@ -494,11 +494,28 @@
             <h3>光大银行对公营销平台 CEP</h3>
             <p class="hl-meta">宇信科技 ｜ 大数据端负责人（组长） · 30 人团队</p>
           </div>
-          <p class="hl-summary">0-1 新建的对公客户精准营销平台：把行内与行外客户数据整合成可筛选、可下发的线索池。平台涉及 Hive、OpenSearch、MySQL 三个数据库并相互交互，我负责大数据端架构设计、三条数据流转链路落地、脚本开发、投产实施与投产后运维。</p>
+          <p class="hl-summary">0-1 新建的对公客户精准营销平台：让各分支行客户经理在平台上触达客户、做精准营销。平台涉及 Hive、MySQL、OpenSearch 三个数据库并相互交互，我负责数据端全流程——客户与标签数据接入、加工建模、三库流转、脚本开发、投产实施与投产后运维。</p>
 
           <div class="hl-section">
             <h4>项目背景</h4>
-            <p>数据来源覆盖对公客户系统、对私客户系统、核心业务系统、外部数据平台、客户画像系统、模型运行平台等；三个数据库分工协作：Hive 负责从各系统取数与加工，OpenSearch 承载大宽表检索与线索池，MySQL 承载特殊客户下发与消息通知等事务数据。</p>
+            <div class="hl-cards">
+              <div class="hl-info">
+                <span class="hl-info-label">数据范围</span>
+                <p>取得全量工商注册客户，并加工客户标签：国家级标签（中小微企业、小巨人企业、高新技术企业等）与行内标签（有效户、价值户等）；同时接入客户价值评估、风险评级，以及部分客户的新闻资讯与行内部分类型交易流水。</p>
+              </div>
+              <div class="hl-info">
+                <span class="hl-info-label">数据来源</span>
+                <p>Hive 从数据湖取各系统基础数据，再加工出业务需要的客户信息；来源包括外部数据平台、客户画像系统、对公客户系统、对私客户系统、风险管理系统等。</p>
+              </div>
+              <div class="hl-info">
+                <span class="hl-info-label">MySQL · 客户流转</span>
+                <p>后端用于客户在系统内部的流转（下发、分配、回收等动作），以及制定活动、安排月度计划等；数据端每天导入按规则筛出的增量客户。</p>
+              </div>
+              <div class="hl-info">
+                <span class="hl-info-label">OpenSearch · 即席查询</span>
+                <p>客户大宽表落到 OpenSearch，支持即席查询，方便客户经理在所有客户中筛选触达目标。</p>
+              </div>
+            </div>
           </div>
 
           <div class="hl-section">
@@ -532,6 +549,7 @@
           <div class="hl-block">
             <h4>我负责的交付</h4>
             <ul>
+              <li><strong>数据接入与加工</strong>：打通全量工商注册客户、国家级 / 行内客户标签、价值评估与风险评级、新闻资讯与交易流水等多源数据的接入与加工，支撑客户画像与筛选。</li>
               <li><strong>架构与建模</strong>：主导大数据端从 0 到 1 整体架构设计与落地；建立表模型文档、责任人与开发进度、任务依赖与数据流转 Visio，支撑跨团队并行开发。</li>
               <li><strong>检索与存储</strong>：部署 OpenSearch 3 节点集群并输出后端使用方案，支撑 2 亿级客户大宽表的交互式筛选。</li>
               <li><strong>ETL 开发</strong>：开发 CPASS 端 ETL 脚本，打通 Hive 与 OpenSearch、MySQL 之间的数据同步与回传链路。</li>
